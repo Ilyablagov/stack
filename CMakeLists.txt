@@ -5,7 +5,7 @@ option(BUILD_GMOCK "Builds the googlemock subproject" OFF)
 
 option(BUILD_SAMPLES "Builds all samples" ON)
 
-set(PROJECT_NAME matrix)
+set(PROJECT_NAME stack)
 project(${PROJECT_NAME})
 
 include(CTest)
@@ -16,10 +16,6 @@ set(MP2_CUSTOM_PROJECT "${PROJECT_NAME}")
 set(MP2_INCLUDES "${PROJECT_SOURCE_DIR}/include")
 
 add_subdirectory(include)
-
-if(BUILD_SAMPLES)
-	add_subdirectory(samples)
-endif()
 
 if(BUILD_TESTING)
     # add googletest, version 1.18.0

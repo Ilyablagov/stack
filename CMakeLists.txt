@@ -5,7 +5,7 @@ option(BUILD_GMOCK "Builds the googlemock subproject" OFF)
 
 option(BUILD_SAMPLES "Builds all samples" ON)
 
-set(PROJECT_NAME matrix)
+set(PROJECT_NAME stack)
 project(${PROJECT_NAME})
 
 include(CTest)

@@ -17,10 +17,6 @@ set(MP2_INCLUDES "${PROJECT_SOURCE_DIR}/include")
 
 add_subdirectory(include)
 
-if(BUILD_SAMPLES)
-	add_subdirectory(samples)
-endif()
-
 if(BUILD_TESTING)
     # add googletest, version 1.18.0
     add_subdirectory("${PROJECT_SOURCE_DIR}/gtest/googletest-1.18.0")

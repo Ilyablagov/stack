@@ -11,7 +11,6 @@ class Stack {
     int top; // индекс верхнего элемента
     size_t memSize;
     T* pMem; // ук-ль на масcив эл-ов
-
     // метод для расширения памяти\размера стека
 public:
     Stack() : top(-1), memSize(1), pMem(new T[memSize]) {}
@@ -40,14 +39,18 @@ public:
         for (int i = 0; i <= this->top; ++i) {
             temp[i] = pMem[i];
         }
-        delete[] pMem;
-        pMem = temp;
-        memSize = newSize;
+        delete[] this->pMem;
+        this->pMem = temp;
+        this->memSize = newSize;
     }
 
-    ~Stack() { delete[] pMem; }
+    ~Stack() { 
+        delete[] pMem;
+    }
 
-    size_t size() const { return this->top + 1; }
+    size_t size() const { 
+        return this->top + 1;
+    }
 
     bool empty_size() {
         if (this->top < 0)
@@ -55,22 +58,32 @@ public:
         else
             return false;
     }
+    T get_element_on_top() {
+        if (empty_size() == true)
+            throw "Error: stack is empty, no elements on top";
+        return this->pMem[top];
+    }
     void pop() {
-        if ((*this).empty_size() == true) {
+        if (empty_size() == true)
             throw "Error: can't pop elements from an empty stack";
-        }
         this->top -= 1;
-
     }
     void push(const T& elem) {
-        if (this->top == memSize - 1) {
-            if (this->top == 0)
-                resize(1);
-            else
-                resize(2 * memSize);
-
-        }
+        if (this->top == memSize - 1)
+            resize(2 * this->memSize);
         this->top += 1;
         pMem[top] = elem;
+    }
+    void push(const T& elem, int times) {
+        if (times < 0)
+            throw "Error: can't push less than 0 elements";
+        for (int i = 0; i < times; i++)
+            push(elem);
+    }
+    void clear() {
+        if ((*this).empty_size() == false) {
+            while (top >= 0)
+                (*this).pop();
+        }
     }
 };

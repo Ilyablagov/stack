@@ -73,4 +73,4 @@ public:
         this->top += 1;
         pMem[top] = elem;
     }
-};
+}; 

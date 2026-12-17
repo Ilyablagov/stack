@@ -1,6 +1,7 @@
 #include "stack.h"
 
 #include <gtest.h>
+#include <string.h>
 
 TEST(Stack, can_create_empty_stack)
 {
@@ -103,4 +104,96 @@ TEST(Stack, can_assign_stacks_of_different_size) {
 	s2.push(3,2);
 	s2 = s1;
 	EXPECT_EQ(s1.get_element_on_top(),s2.get_element_on_top());
+}
+
+TEST(Stack, task1) {
+	std::string stroka = "(a+b)+((c*d+c)*((a+b)*c))";
+	Stack<std::string> helpstack;
+	for (int i = 0; i < stroka.length(); i++) {
+		if (stroka[i] == '(')
+			helpstack.push("(");
+		else if (stroka[i] == '[')
+			helpstack.push("[");
+		else if (stroka[i] == '{')
+			helpstack.push("{");
+		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
+			helpstack.pop();
+	}
+	if (helpstack.empty_size() == true)
+		ASSERT_NO_THROW(helpstack);
+	else
+		ADD_FAILURE();
+}
+
+TEST(Stack, task2) {
+	std::string stroka = "(()";
+	Stack<std::string> helpstack;
+	for (int i = 0; i < stroka.length(); i++) {
+		if (stroka[i] == '(')
+			helpstack.push("(");
+		else if (stroka[i] == '[')
+			helpstack.push("[");
+		else if (stroka[i] == '{')
+			helpstack.push("{");
+		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
+			helpstack.pop();
+	}
+	if (helpstack.empty_size() == true)
+		ASSERT_NO_THROW(helpstack);
+	else
+		ADD_FAILURE();
+}
+TEST(Stack, task3) {
+	std::string stroka = "[{(])}";
+	Stack<std::string> helpstack;
+	for (int i = 0; i < stroka.length(); i++) {
+		if (stroka[i] == '(')
+			helpstack.push("(");
+		else if (stroka[i] == '[')
+			helpstack.push("[");
+		else if (stroka[i] == '{')
+			helpstack.push("{");
+		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
+			helpstack.pop();
+	}
+	if (helpstack.empty_size() == true)
+		ASSERT_NO_THROW(helpstack);
+	else
+		ADD_FAILURE();
+}
+TEST(Stack, task4) {
+	std::string stroka = ")(";
+	Stack<std::string> helpstack;
+	for (int i = 0; i < stroka.length(); i++) {
+		if (stroka[i] == '(')
+			helpstack.push("(");
+		else if (stroka[i] == '[')
+			helpstack.push("[");
+		else if (stroka[i] == '{')
+			helpstack.push("{");
+		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
+			helpstack.pop();
+	}
+	if (helpstack.empty_size() == true)
+		ASSERT_NO_THROW(helpstack);
+	else
+		ADD_FAILURE();
+}
+TEST(Stack, task5) {
+	std::string stroka = "[(){}]";
+	Stack<std::string> helpstack;
+	for (int i = 0; i < stroka.length(); i++) {
+		if (stroka[i] == '(')
+			helpstack.push("(");
+		else if (stroka[i] == '[')
+			helpstack.push("[");
+		else if (stroka[i] == '{')
+			helpstack.push("{");
+		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
+			helpstack.pop();
+	}
+	if (helpstack.empty_size() == true)
+		ASSERT_NO_THROW(helpstack);
+	else
+		ADD_FAILURE();
 }

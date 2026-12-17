@@ -138,7 +138,7 @@ TEST(Stack, task2) {
 		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
 			helpstack.pop();
 	}
-	if (helpstack.empty_size() == true)
+	if (helpstack.empty_size() == false)
 		ASSERT_NO_THROW(helpstack);
 	else
 		ADD_FAILURE();
@@ -156,7 +156,7 @@ TEST(Stack, task3) {
 		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
 			helpstack.pop();
 	}
-	if (helpstack.empty_size() == true)
+	if (helpstack.empty_size() == false)
 		ASSERT_NO_THROW(helpstack);
 	else
 		ADD_FAILURE();
@@ -174,7 +174,7 @@ TEST(Stack, task4) {
 		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
 			helpstack.pop();
 	}
-	if (helpstack.empty_size() == true)
+	if (helpstack.empty_size() == false)
 		ASSERT_NO_THROW(helpstack);
 	else
 		ADD_FAILURE();

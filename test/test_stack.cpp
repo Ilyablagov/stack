@@ -116,10 +116,12 @@ TEST(Stack, task1) {
 			helpstack.push("[");
 		else if (stroka[i] == '{')
 			helpstack.push("{");
-		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
-			helpstack.pop();
+		if (helpstack.empty_size() == false) {
+			if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
+				helpstack.pop();
+		}
 	}
-	if (helpstack.empty_size() == true)
+	if (helpstack.empty_size() == true) //скобки расставлены корректно, так что стек пуст
 		ASSERT_NO_THROW(helpstack);
 	else
 		ADD_FAILURE();
@@ -135,10 +137,12 @@ TEST(Stack, task2) {
 			helpstack.push("[");
 		else if (stroka[i] == '{')
 			helpstack.push("{");
-		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
-			helpstack.pop();
+		if (helpstack.empty_size() == false) {
+			if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
+				helpstack.pop();
+		}
 	}
-	if (helpstack.empty_size() == false)
+	if (helpstack.empty_size() == false) //скобки расставлены некорректно, так что стек не пуст
 		ASSERT_NO_THROW(helpstack);
 	else
 		ADD_FAILURE();
@@ -153,10 +157,12 @@ TEST(Stack, task3) {
 			helpstack.push("[");
 		else if (stroka[i] == '{')
 			helpstack.push("{");
-		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
-			helpstack.pop();
+		if (helpstack.empty_size() == false) {
+			if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
+				helpstack.pop();
+		}
 	}
-	if (helpstack.empty_size() == false)
+	if (helpstack.empty_size() == false) //скобки расставлены некорректно, так что стек не пуст
 		ASSERT_NO_THROW(helpstack);
 	else
 		ADD_FAILURE();
@@ -171,10 +177,12 @@ TEST(Stack, task4) {
 			helpstack.push("[");
 		else if (stroka[i] == '{')
 			helpstack.push("{");
-		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
-			helpstack.pop();
+		if (helpstack.empty_size() == false) {
+			if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
+				helpstack.pop();
+		}
 	}
-	if (helpstack.empty_size() == false)
+	if (helpstack.empty_size() == false) //скобки расставлены некорректно, так что стек не пуст
 		ASSERT_NO_THROW(helpstack);
 	else
 		ADD_FAILURE();
@@ -189,10 +197,12 @@ TEST(Stack, task5) {
 			helpstack.push("[");
 		else if (stroka[i] == '{')
 			helpstack.push("{");
-		if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
-			helpstack.pop();
+		if (helpstack.empty_size() == false) {
+			if ((stroka[i] == ')' && helpstack.get_element_on_top() == "(") || (stroka[i] == ']' && helpstack.get_element_on_top() == "[") || (stroka[i] == '}' && helpstack.get_element_on_top() == "{"))
+				helpstack.pop();
+		}
 	}
-	if (helpstack.empty_size() == true)
+	if (helpstack.empty_size() == true) //скобки расставлены корректно, так что стек пуст
 		ASSERT_NO_THROW(helpstack);
 	else
 		ADD_FAILURE();

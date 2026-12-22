@@ -1,9 +1,4 @@
-﻿// ННГУ, ИИТММ, Курс "Алгоритмы и структуры данных"
-//
-// Copyright (c) Сысоев А.В.
-//
-//
-
+﻿#pragma once
 #include <stdexcept>
 
 template<typename T>

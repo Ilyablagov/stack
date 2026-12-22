@@ -1,6 +1,7 @@
 #include "queue.h"
 
 #include <gtest.h>
+#include <iostream>
 
 TEST(Queue, can_create_empty_queue)
 {
@@ -57,8 +58,10 @@ TEST(Queue, can_clear_queue) {
 }
 TEST(Queue, can_get_element_in_front) {
 	Queue<int> s;
-	s.push(5, 2);
+	s.push(5);
 	s.push(3);
+	s.push(7);
+	s.push(10);
 	EXPECT_EQ(5, s.get_element_in_front());
 }
 TEST(Queue, cant_get_element_in_front_of_empty_queue) {
@@ -103,4 +106,29 @@ TEST(Queue, can_assign_stacks_of_different_size) {
 	s2.push(3,2);
 	s2 = s1;
 	EXPECT_EQ(s1.get_element_in_front(),s2.get_element_in_front());
+}
+TEST(Queue, check_of_repacking) {
+	Queue<int> s;
+	s.push(1);
+	s.push(5);
+	s.push(6);
+	s.push(7);
+	s.push(8);
+	s.push(9);
+	s.pop();
+	s.push(10, 5);
+	s.push(11);
+	s.push(12);
+	s.push(13);
+	s.push(7, 3);
+	s.pop();
+	s.pop();
+	s.push(1, 3);
+	s.push(2);
+	int l = s.size();
+	for (int i = 0; i < l; i++) {
+		std::cout << s.get_element_in_front() << " ";
+		s.pop();
+	}
+	std::cout << "\n";
 }

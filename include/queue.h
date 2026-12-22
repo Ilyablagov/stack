@@ -29,7 +29,7 @@ public:
         for (int i = 0; i < other.memSize; i++) {
             pNewMem[i] = other.pMem[i];
         }
-        delete[] pMem;
+        delete[] this->pMem;
         this->pMem = pNewMem;
         this->len = other.len;
         this->front = other.front;
@@ -41,12 +41,13 @@ public:
 
     void resize(int newSize) {
         T* temp = new T[newSize];
-        for (int i = 0; i <= this->len; ++i) {
-            temp[i] = pMem[i];
-        }
+        for (int i = 0; i < this->len; ++i)
+            temp[i] = this->pMem[(this->front + i) % (int)this->memSize];
         delete[] this->pMem;
         this->pMem = temp;
         this->memSize = newSize;
+        this->front = 0;
+        this->back = this->len - 1;
     }
 
     ~Queue() {
@@ -66,7 +67,7 @@ public:
     T get_element_in_front() {
         if (empty_size() == true)
             throw "Error: queue is empty, no elements in front";
-        return this->pMem[front%memSize];
+        return this->pMem[front];
     }
     void pop() {
         if (empty_size() == true)
@@ -75,10 +76,10 @@ public:
         this->len -= 1;
     }
     void push(const T& elem) {
-        if (this->len == memSize)
-            resize(2 * this->memSize);
-        pMem[back%memSize] = elem;
-        this->back += 1;
+        if (this->len == (int)memSize)
+            resize(2 * (int)this->memSize);
+        this->back = (this->back+1)%(int)this->memSize;
+        this->pMem[back] = elem;
         this->len += 1;
     }
     void push(const T& elem, int times) {
